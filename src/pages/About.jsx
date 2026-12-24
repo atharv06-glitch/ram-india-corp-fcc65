@@ -6,14 +6,12 @@ import SectionHeading from '../components/layout/SectionHeading';
 import WhyRicSection from '../sections/home/WhyRicSection';
 import JourneySection from '../sections/home/JourneySection';
 import StatsSection from '../sections/home/StatsSection';
-import { coreValues, people, awards } from '../data/about';
-import { leadership } from '../data/team';
+import LeadershipSection from '../sections/about/LeadershipSection';
+import { coreValues, awards } from '../data/about';
 
 const body = 'text-sm font-light leading-relaxed text-muted sm:text-[15px]';
 
 export default function About() {
-  const portraits = [leadership.founder, ...leadership.directors];
-
   return (
     <SiteLayout
       path="/about"
@@ -92,45 +90,7 @@ export default function About() {
 
           <WhyRicSection />
 
-          <Section id="leadership" bg="cream" className="py-20 sm:py-24">
-            <Container>
-              <SectionHeading eyebrow="LEADERSHIP" title="THE PEOPLE BEHIND" accentTitle="THE VISION." />
-              <div className="mt-12 space-y-16">
-                {people.map((person, i) => {
-                  const photo = portraits[i];
-                  return (
-                    <article key={person.name} className="grid items-start gap-8 lg:grid-cols-[360px_1fr] lg:gap-16">
-                      <img
-                        data-anim="reveal"
-                        src={photo.image}
-                        srcSet={photo.srcSet}
-                        sizes="(max-width: 1024px) 100vw, 360px"
-                        width={photo.width}
-                        height={photo.height}
-                        loading="lazy"
-                        alt={photo.alt}
-                        className="aspect-[4/5] w-full object-cover object-top"
-                      />
-                      <div data-anim="up" className="max-w-2xl">
-                        <p className="text-[10px] font-medium tracking-[0.18em] text-brand-blue uppercase">
-                          {person.role}
-                        </p>
-                        <h3 className="mt-2 text-2xl font-light text-ink">{person.name}</h3>
-                        <p className="mt-4 font-display text-xl font-bold uppercase text-brand-blue">
-                          {person.headline}
-                        </p>
-                        <div className={`mt-4 space-y-4 ${body}`}>
-                          {person.bio.map((text) => (
-                            <p key={text}>{text}</p>
-                          ))}
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </Container>
-          </Section>
+          <LeadershipSection />
 
           <div id="legacy">
             <JourneySection showTimeline />
