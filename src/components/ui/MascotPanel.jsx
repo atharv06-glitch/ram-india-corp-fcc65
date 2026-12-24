@@ -1,26 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 
+// The video is 16:9 with the turtle in its left half, so the panel crops from
+// the right: left-aligned in the square mobile box, nudged to 10% on desktop.
+const FRAME = 'absolute inset-0 h-full w-full object-cover object-left lg:object-[10%_50%]';
+
 /**
  * MascotPanel
- * Full turtle mascot with a fade-in and sun glow.
- * If /videos/turtle-walk.webm or .mp4 exist, the video plays ONCE when ~40%
- * visible and holds the last frame; otherwise the still image stays.
+ * The turtle walk-in video plays ONCE when ~40% visible and holds the last
+ * frame. With reduced motion, or if the video can't play, the final pose is
+ * shown as a still.
  */
 export default function MascotPanel({ className = '' }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        setIsVisible(true);
         observer.disconnect();
+        // Rejects when the video files are missing or autoplay is blocked.
+        videoRef.current?.play().catch(() => setFailed(true));
       },
       { threshold: 0.4 }
     );
@@ -29,46 +33,29 @@ export default function MascotPanel({ className = '' }) {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!isVisible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Rejects when the video files are missing or autoplay is blocked.
-    videoRef.current?.play().catch(() => {});
-  }, [isVisible]);
-
   return (
-    <div
-      ref={containerRef}
-      className={`relative aspect-[9/16] overflow-hidden bg-navy-hero ${className}`}
-    >
-      <div className={`absolute inset-0 ${isVisible ? 'mascot-enter' : ''}`}>
-        <img
-            src="/images/turtle-mascot.webp"
-            srcSet="/images/turtle-mascot-sm.webp 640w, /images/turtle-mascot.webp 941w"
-            sizes="(max-width: 1024px) 100vw, 42vw"
-            width={941}
-            height={1672}
-            loading="lazy"
-            alt="Ram India Corp turtle mascot in green cap standing on a construction site"
-            className={`h-full w-full object-cover`}
-          />
-      </div>
-
+    <div ref={containerRef} className={`relative overflow-hidden bg-[#1c69b0] ${className}`}>
       <video
         ref={videoRef}
         muted
         playsInline
         preload="none"
-        aria-hidden="true"
-        onPlaying={() => setVideoPlaying(true)}
-        className={`absolute inset-0 h-full w-full object-cover ${
-          videoPlaying ? 'opacity-100' : 'opacity-0'
-        }`}
+        poster="/images/turtle-walk-first.webp"
+        aria-label="Ram India Corp turtle mascot in a green cap walking in and waving"
+        className={`${FRAME} motion-reduce:hidden`}
       >
         <source src="/videos/turtle-walk.webm" type="video/webm" />
         <source src="/videos/turtle-walk.mp4" type="video/mp4" />
       </video>
 
-      <div aria-hidden="true" className="mascot-glow pointer-events-none absolute inset-0" />
+      <img
+        src="/images/turtle-walk-last.webp"
+        width={1920}
+        height={1080}
+        loading="lazy"
+        alt="Ram India Corp turtle mascot in a green cap with arms crossed"
+        className={`${FRAME} ${failed ? '' : 'hidden motion-reduce:block'}`}
+      />
     </div>
   );
 }

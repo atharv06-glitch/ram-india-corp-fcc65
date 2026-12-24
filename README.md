@@ -66,13 +66,11 @@ All website copy, navigation, projects, and team details live in `src/data/` (no
 
 ---
 
-## 5. How to Enable the Turtle Mascot Video
+## 5. Turtle Mascot Video
 
-The `<MascotPanel />` component (`src/components/ui/MascotPanel.jsx`) is already wired for the animated turtle walk-in:
-1. Drop your two silent video files (3–5 seconds, ending on the arms-crossed pose) into `public/videos/`:
-   - `public/videos/turtle-walk.webm`
-   - `public/videos/turtle-walk.mp4` (required fallback)
-2. No code change is needed. When the Philosophy section is ~40% visible, the video loads (`preload="none"`), plays **once**, and holds the final frame. If files are missing or `prefers-reduced-motion` is enabled, it gracefully displays `/images/turtle-mascot.webp`.
+`<MascotPanel />` (`src/components/ui/MascotPanel.jsx`) plays `public/videos/turtle-walk.webm` (`.mp4` fallback) **once** when the Philosophy section is ~40% visible and holds the final frame. With `prefers-reduced-motion`, or if playback fails, it shows `public/images/turtle-walk-last.webp`.
+
+When replacing the video, also regenerate `turtle-walk-first.webp` and `turtle-walk-last.webp` from its first and last frames.
 
 ---
 

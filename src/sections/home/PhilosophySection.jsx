@@ -26,10 +26,10 @@ const pillars = [
 
 export default function PhilosophySection() {
   return (
-    <section id="philosophy" className="flex w-full flex-col bg-brand-blue lg:flex-row">
-      {/* Left: turtle, always at the image's own 9:16 shape and never taller than the
-          screen below the header, so the whole picture is visible. */}
-      <MascotPanel className="mx-auto w-[min(100%,calc((100svh-74px)*9/16))] shrink-0 md:w-[calc((100svh-74px)*0.5)] lg:sticky lg:top-[74px] lg:mx-0 lg:w-[min(42.7vw,calc((100svh-74px)*9/16))] lg:self-start xl:top-[83px] xl:w-[min(42.7vw,calc((100svh-83px)*9/16))]" />
+    <section id="philosophy" className="flex w-full flex-col bg-[#1c69b0] lg:flex-row">
+      {/* Left: turtle video. Square when stacked; on desktop it fills the screen
+          height below the header and stays in view. */}
+      <MascotPanel className="mx-auto aspect-square w-full max-w-[calc(100svh-74px)] shrink-0 lg:sticky lg:top-[74px] lg:mx-0 lg:aspect-auto lg:h-[calc(100svh-74px)] lg:w-[42.7vw] lg:max-w-none lg:self-start xl:top-[83px] xl:h-[calc(100svh-83px)]" />
 
       {/* Right: Blue Philosophy Panel */}
       <div className="relative min-w-0 flex-1 overflow-hidden px-6 py-14 text-white sm:px-12 sm:py-16 lg:flex lg:flex-col lg:justify-center lg:px-14 lg:py-8 xl:px-[90px]">

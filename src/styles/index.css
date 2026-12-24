@@ -33,7 +33,7 @@
   }
 }
 
-/* Subtle Hero entrance & Turtle mascot gentle idle animation */
+/* Subtle Hero entrance animation */
 @keyframes hero-fade-up {
   from {
     opacity: 0;
@@ -81,34 +81,6 @@
   animation: float-cue 2.2s ease-in-out infinite;
 }
 
-@keyframes mascot-enter {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes mascot-glow {
-  0%, 100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
-.mascot-enter {
-  animation: mascot-enter 0.8s ease-out both;
-}
-
-.mascot-glow {
-  background: radial-gradient(circle at 0% 34%, rgba(255, 214, 120, 0.75), transparent 55%);
-  mix-blend-mode: screen;
-  animation: mascot-glow 6s ease-in-out infinite;
-}
-
 /* Arrows in links and buttons nudge forward on hover */
 a > svg.lucide-arrow-right,
 button > svg.lucide-arrow-right {
@@ -123,11 +95,6 @@ button:hover > svg.lucide-arrow-right {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .mascot-enter,
-  .mascot-glow {
-    animation: none !important;
-    transform: none !important;
   }
   *,
   *::before,
