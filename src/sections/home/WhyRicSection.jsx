@@ -16,7 +16,7 @@ export default function WhyRicSection() {
           {/* Left Column */}
           <div className="lg:col-span-5 xl:col-span-1">
             <SectionHeading
-              eyebrow="06 — WHY RAM INDIA CORP"
+              eyebrow="WHY RAM INDIA CORP"
               title="FIVE PROMISES BEHIND EVERY"
               accentTitle="ADDRESS."
               headingClassName="xl:!text-[54px] xl:!leading-[55px]"

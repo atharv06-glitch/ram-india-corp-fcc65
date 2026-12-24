@@ -3,6 +3,7 @@ import { Phone, ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
 import Container from './Container';
 import { headerNav } from '../../data/nav';
 import { site } from '../../data/site';
+import { goTo } from '../../lib/goTo';
 
 export function RicLogo({ className = '', stacked = false }) {
   return (
@@ -39,12 +40,8 @@ export default function Header({ onOpenEnquiry }) {
   }, []);
 
   const handleNavClick = (e, item) => {
-    e.preventDefault();
     setMobileOpen(false);
-    const el = document.getElementById(item.scrollTo);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    goTo(e, item);
   };
 
   return (
@@ -54,6 +51,7 @@ export default function Header({ onOpenEnquiry }) {
           <a
             href="/"
             onClick={(e) => {
+              if (window.location.pathname !== '/') return;
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}

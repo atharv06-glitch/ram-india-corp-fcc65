@@ -7,14 +7,15 @@
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Serve existing files or pre-rendered route directories directly
+  # Serve pre-rendered .html file if it exists (e.g. /about -> /about.html).
+  # Checked first because /projects has both projects.html and a projects/ folder.
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
+  # Serve existing files or directories directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
-
-  # Serve pre-rendered .html file if it exists (e.g. /about -> /about.html)
-  RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^(.+?)/?$ $1.html [L]
 
   # SPA fallback for future client-side routes
   RewriteRule ^ /index.html [L]

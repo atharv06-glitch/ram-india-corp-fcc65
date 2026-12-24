@@ -25,7 +25,7 @@ export default function ContactSection() {
           <div data-anim="left" className="mb-4 flex items-center gap-3">
             <span data-anim="line" className="inline-block origin-left h-[1px] w-7 bg-light-blue/70" aria-hidden="true" />
             <span className="text-[11px] font-medium tracking-[0.22em] text-white/85 uppercase">
-              09 — GET IN TOUCH
+              06 — GET IN TOUCH
             </span>
           </div>
 

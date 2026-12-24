@@ -4,12 +4,6 @@ import Section from '../../components/layout/Section';
 import SectionHeading from '../../components/layout/SectionHeading';
 
 export default function WhoWeAreSection() {
-  const scrollToPhilosophy = (e) => {
-    e.preventDefault();
-    const el = document.getElementById('philosophy');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <Section id="who-we-are" bg="cream" className="py-20 sm:py-28 xl:pb-[72px]">
       <Container>
@@ -29,7 +23,6 @@ export default function WhoWeAreSection() {
           <div className="lg:col-span-3 xl:col-span-1">
             <a data-anim="up"
               href="/about"
-              onClick={scrollToPhilosophy}
               className="inline-flex items-center gap-3 border-b border-ink/30 pb-2 text-xs font-medium tracking-[0.04em] text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
             >
               <span>Read our story</span>

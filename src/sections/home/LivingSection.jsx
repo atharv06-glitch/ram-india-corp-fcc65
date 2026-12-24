@@ -8,29 +8,17 @@ const sketchItems = [
   { label: 'Adaptable, enduring design', tag: 'FUTURE' },
 ];
 
-export default function LivingSection({ onOpenEnquiry }) {
+export default function LivingSection() {
   return (
     <Section id="living" bg="cream" className="py-20 sm:py-28 xl:pt-[120px] xl:pb-[140px]">
       <Container>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
-            eyebrow="05 — LIVING AT RAM INDIA"
+            eyebrow="04 — LIVING AT RAM INDIA"
             title="DESIGNED AROUND THE WAY PEOPLE"
             accentTitle="LIVE, FEEL AND GROW."
             className="max-w-3xl xl:max-w-[1010px]"
           />
-
-          <button data-anim="up"
-            type="button"
-            onClick={() =>
-              onOpenEnquiry?.({
-                source: 'Living Explore Amenities',
-              })
-            }
-            className="shrink-0 cursor-pointer self-start border border-ink/20 bg-white px-5 py-3 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ice lg:self-auto"
-          >
-            Explore Amenities
-          </button>
         </div>
 
         {/* Row 1: Large left image + right intro & pool image (flush bottom alignment) */}

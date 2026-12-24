@@ -43,14 +43,6 @@ export const featuredProject = {
   ],
 };
 
-export const projectTabs = [
-  'Ongoing',
-  'Completed',
-  'Residential',
-  'Commercial',
-  'All Projects',
-];
-
 export const projectList = [
   {
     index: '02',

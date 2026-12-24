@@ -1,4 +1,10 @@
 import Home from './pages/Home';
+import About from './pages/About';
+import Projects from './pages/Projects';
+import Philosophy from './pages/Philosophy';
+import NriCorner from './pages/NriCorner';
+import Careers from './pages/Careers';
+import ProjectDetail from './pages/ProjectDetail';
 
 /**
  * Route table structured for growth:
@@ -7,11 +13,14 @@ import Home from './pages/Home';
  */
 export const routes = [
   { path: '/', element: <Home /> },
-  { path: '/about', element: <Home /> },
-  { path: '/projects', element: <Home /> },
+  { path: '/about', element: <About /> },
+  { path: '/projects', element: <Projects /> },
+  { path: '/philosophy', element: <Philosophy /> },
+  { path: '/projects/palm-drive', element: <ProjectDetail slug="palm-drive" /> },
+  { path: '/projects/swastika', element: <ProjectDetail slug="swastika" /> },
   { path: '/projects/:slug', element: <Home /> },
-  { path: '/nri-corner', element: <Home /> },
-  { path: '/careers', element: <Home /> },
+  { path: '/nri-corner', element: <NriCorner /> },
+  { path: '/careers', element: <Careers /> },
   { path: '/blog', element: <Home /> },
   { path: '/contact', element: <Home /> },
   { path: '*', element: <Home /> },

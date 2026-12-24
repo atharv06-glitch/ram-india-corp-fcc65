@@ -1,8 +1,8 @@
 export const headerNav = [
-  { label: 'About', href: '/about', scrollTo: 'who-we-are', hasDropdown: true },
+  { label: 'About', href: '/about', scrollTo: 'overview', hasDropdown: true },
   { label: 'Projects', href: '/projects', scrollTo: 'projects', hasDropdown: true },
-  { label: 'Philosophy', href: '/#philosophy', scrollTo: 'philosophy' },
-  { label: 'Legacy', href: '/#journey', scrollTo: 'journey' },
+  { label: 'Philosophy', href: '/philosophy', scrollTo: 'philosophy' },
+  { label: 'Legacy', href: '/about#legacy', scrollTo: 'legacy' },
   { label: 'NRI Corner', href: '/nri-corner', scrollTo: 'contact' },
   { label: 'Careers', href: '/careers', scrollTo: 'contact' },
   { label: 'Contact', href: '/contact', scrollTo: 'contact' },
@@ -12,11 +12,11 @@ export const footerColumns = [
   {
     heading: 'ABOUT',
     links: [
-      { label: 'Overview', href: '/about', scrollTo: 'who-we-are' },
-      { label: 'The Legacy', href: '/about#legacy', scrollTo: 'journey' },
+      { label: 'Overview', href: '/about', scrollTo: 'overview' },
+      { label: 'The Legacy', href: '/about#legacy', scrollTo: 'legacy' },
       { label: 'Leadership', href: '/about#leadership', scrollTo: 'leadership' },
-      { label: 'Philosophy', href: '/#philosophy', scrollTo: 'philosophy' },
-      { label: 'CSR', href: '/about#csr', scrollTo: 'philosophy' },
+      { label: 'Philosophy', href: '/philosophy', scrollTo: 'philosophy' },
+      { label: 'CSR', href: '/philosophy#green-blueprint', scrollTo: 'green-blueprint' },
     ],
   },
   {
@@ -24,7 +24,7 @@ export const footerColumns = [
     links: [
       { label: 'Palm Drive', href: '/projects/palm-drive', scrollTo: 'projects' },
       { label: 'Swastika Residential', href: '/projects/swastika', scrollTo: 'projects' },
-      { label: 'Swastika Commercial', href: '/projects/swastika-commercial', scrollTo: 'projects' },
+      { label: 'Swastika Commercial', href: '/projects/swastika', scrollTo: 'projects' },
       { label: 'Green Hive Plus', href: '/projects/green-hive-plus', scrollTo: 'projects' },
       { label: 'Completed Projects', href: '/projects#completed', scrollTo: 'completed-projects' },
     ],

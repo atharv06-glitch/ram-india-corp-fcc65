@@ -32,12 +32,11 @@ export const journeyCards = [
     featured: false,
   },
   {
-    year: '2023',
-    eyebrow: '2023 — SWASTIKA TOWER',
-    statPrefix: 'A new',
+    year: '2025',
+    eyebrow: '2025 — PALM DRIVE',
+    statPrefix: 'A New',
     statHighlight: 'LANDMARK.',
     description:
-      'A pioneering ultra-modernist high-rise in Bibwewadi, integrating the ancient symbol of prosperity and success.',
-    featured: false,
+      'Thoughtfully designed 2 & 3 BHK homes in Kharadi, bringing together modern comforts, intelligent features and elevated living.',
   },
 ];

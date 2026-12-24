@@ -4,18 +4,18 @@ import Section from '../../components/layout/Section';
 import SectionHeading from '../../components/layout/SectionHeading';
 import { timelineMilestones, journeyCards } from '../../data/timeline';
 
-export default function JourneySection() {
+export default function JourneySection({ showTimeline = false }) {
   const [activeYear, setActiveYear] = useState('2010');
+  const [hoveredCard, setHoveredCard] = useState(null);
   const activeIdx = timelineMilestones.findIndex((m) => m.year === activeYear);
   const progressPct =
     activeIdx >= 0 ? ((activeIdx + 0.5) / timelineMilestones.length) * 100 : 50;
 
-  // Highlight the latest card reached on the timeline, so years without a card of
-  // their own keep the previous one and the highlight only moves forward.
-  const activeCardIdx = Math.max(
-    0,
-    journeyCards.findLastIndex((c) => Number(c.year) <= Number(activeYear))
-  );
+  // With the timeline, highlight the latest card reached on it; without, the
+  // hovered card, falling back to the newest one.
+  const activeCardIdx = showTimeline
+    ? Math.max(0, journeyCards.findLastIndex((c) => Number(c.year) <= Number(activeYear)))
+    : (hoveredCard ?? journeyCards.length - 1);
 
   return (
     <Section id="journey" bg="navy" className="py-20 sm:py-28 xl:pt-[120px] xl:pb-[112px]">
@@ -23,9 +23,9 @@ export default function JourneySection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             theme="dark"
-            eyebrow="07 — OUR JOURNEY"
-            title="THREE DECADES OF"
-            accentTitle="EARNED TRUST."
+            eyebrow={showTimeline ? 'OUR JOURNEY' : '05 — OUR MILESTONES'}
+            title={showTimeline ? 'FROM 1990 TO' : 'THREE DECADES OF'}
+            accentTitle={showTimeline ? "PUNE'S SKYLINE." : 'EARNED TRUST.'}
             stacked
             className="max-w-xl xl:max-w-3xl"
           />
@@ -36,6 +36,7 @@ export default function JourneySection() {
         </div>
 
         {/* Interactive Timeline 1990 - 2023 */}
+        {showTimeline && (
         <div className="mt-14 overflow-x-auto pb-4">
           <div className="relative min-w-[780px]">
             {/* Horizontal track line */}
@@ -106,13 +107,14 @@ export default function JourneySection() {
             </div>
           </div>
         </div>
+        )}
 
         {/* Three Stat Cards */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3 xl:grid-cols-[353fr_353fr_511fr] xl:gap-[21px]">
           {journeyCards.map((card, idx) => {
             const isHighlighted = idx === activeCardIdx;
             return (
-              <div key={card.eyebrow} data-anim="up">
+              <div key={card.eyebrow} data-anim="up" onMouseEnter={() => setHoveredCard(idx)}>
                 <div
                   className={`flex h-full flex-col justify-between border p-8 xl:min-h-[340px] transition-all duration-300 hover:-translate-y-1 ${
                     isHighlighted

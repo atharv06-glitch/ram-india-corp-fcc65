@@ -34,7 +34,7 @@ export default function MascotPanel({ className = '' }) {
   }, []);
 
   return (
-    <div ref={containerRef} className={`relative overflow-hidden bg-[#1c69b0] ${className}`}>
+    <div ref={containerRef} className={`relative overflow-hidden bg-brand-blue ${className}`}>
       <video
         ref={videoRef}
         muted

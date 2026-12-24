@@ -3,17 +3,13 @@ import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import Container from '../../components/layout/Container';
 import Section from '../../components/layout/Section';
 import SectionHeading from '../../components/layout/SectionHeading';
-import Tabs from '../../components/ui/Tabs';
 import ReraBadge from '../../components/ui/ReraBadge';
 import {
   featuredProject,
-  projectTabs,
   projectList,
-  completedProjects,
 } from '../../data/projects';
 
-export default function ProjectsSection({ onOpenEnquiry }) {
-  const [activeTab, setActiveTab] = useState('Ongoing');
+export default function ProjectsSection({ onOpenEnquiry, showViewAll = true }) {
   const [slideIdx, setSlideIdx] = useState(0);
   const [hoveredId, setHoveredId] = useState(null);
 
@@ -22,39 +18,6 @@ export default function ProjectsSection({ onOpenEnquiry }) {
 
   const prevSlide = () => setSlideIdx((i) => (i - 1 + gallery.length) % gallery.length);
   const nextSlide = () => setSlideIdx((i) => (i + 1) % gallery.length);
-
-  // Filter rows based on selected tab
-  const filteredRows = (() => {
-    if (activeTab === 'Completed') {
-      return completedProjects.slice(0, 4).map((p, idx) => ({
-        index: String(idx + 1).padStart(2, '0'),
-        id: p.id,
-        name: p.name,
-        location: p.location,
-        config: p.config,
-        category: 'RESIDENTIAL',
-        image: p.image || '/images/palm-drive.webp',
-        width: p.width || 1080,
-        height: p.height || 1350,
-        alt: p.alt || p.name,
-        reraNumber: p.reraNumber,
-        qrImage: p.qrImage,
-      }));
-    }
-    if (activeTab === 'Residential') {
-      return projectList.filter((p) => p.category === 'RESIDENTIAL');
-    }
-    if (activeTab === 'Commercial') {
-      return projectList.filter((p) => p.category === 'COMMERCIAL');
-    }
-    return projectList;
-  })();
-
-  const scrollToCompleted = (e) => {
-    e.preventDefault();
-    const el = document.getElementById('completed-projects');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
 
   return (
     <Section id="projects" bg="white" className="py-20 sm:py-28 xl:pt-[96px] xl:pb-[162px]">
@@ -67,9 +30,6 @@ export default function ProjectsSection({ onOpenEnquiry }) {
             stacked
             className="max-w-lg xl:max-w-3xl"
           />
-          <div className="xl:hidden">
-            <Tabs tabs={projectTabs} activeTab={activeTab} onChange={setActiveTab} />
-          </div>
         </div>
 
         {/* Featured Palm Drive Block */}
@@ -116,14 +76,6 @@ export default function ProjectsSection({ onOpenEnquiry }) {
           </div>
 
           <div data-anim="right" className="flex flex-col lg:col-span-4 xl:col-span-1">
-            <div className="hidden pb-7 xl:block">
-              <Tabs
-                tabs={projectTabs}
-                activeTab={activeTab}
-                onChange={setActiveTab}
-                className="w-full xl:flex-nowrap [&>button]:flex-auto [&>button]:!px-2"
-              />
-            </div>
           <div className="flex flex-1 flex-col justify-between bg-ice p-7 sm:p-10 xl:px-[59px] xl:py-8">
             <div>
               <p className="text-[10px] font-medium tracking-[0.22em] text-brand-blue uppercase">
@@ -153,6 +105,14 @@ export default function ProjectsSection({ onOpenEnquiry }) {
                   <dd className="font-medium text-ink">{featuredProject.status}</dd>
                 </div>
               </dl>
+
+              <a
+                href="/projects/palm-drive"
+                className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-brand-blue hover:underline"
+              >
+                View project
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
 
               <div className="mt-4">
                 <ReraBadge
@@ -213,7 +173,7 @@ export default function ProjectsSection({ onOpenEnquiry }) {
           onMouseLeave={() => setHoveredId(null)}
           className="mt-12 divide-y divide-ink/10 border-t border-b border-ink/10"
         >
-          {filteredRows.map((proj) => {
+          {projectList.map((proj) => {
             const isHighlighted = hoveredId === proj.id;
             return (
               <div data-anim="up"
@@ -235,6 +195,11 @@ export default function ProjectsSection({ onOpenEnquiry }) {
                     <h4 className="text-xl font-light tracking-[-0.01em] sm:text-2xl lg:text-xl xl:text-[30px]">
                       {proj.name}
                     </h4>
+                    {proj.id.startsWith('swastika') && (
+                      <a href="/projects/swastika" className="text-xs font-medium underline underline-offset-4">
+                        View project
+                      </a>
+                    )}
                     <div className="mt-1">
                       <ReraBadge
                         reraNumber={proj.reraNumber}
@@ -319,14 +284,15 @@ export default function ProjectsSection({ onOpenEnquiry }) {
             Residential projects across prime Pune locations. RERA details available on each project
             page.
           </p>
-          <a
-            href="/projects"
-            onClick={scrollToCompleted}
-            className="inline-flex items-center gap-2 border-b border-ink/30 pb-1 text-xs font-medium text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
-          >
-            <span>View all projects</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          {showViewAll && (
+            <a
+              href="/projects"
+              className="inline-flex items-center gap-2 border-b border-ink/30 pb-1 text-xs font-medium text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
+            >
+              <span>View all projects</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </Container>
     </Section>

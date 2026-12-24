@@ -4,6 +4,7 @@ import Container from './Container';
 import { RicLogo } from './Header';
 import { footerColumns, legalLinks } from '../../data/nav';
 import { site } from '../../data/site';
+import { goTo } from '../../lib/goTo';
 import { submitNewsletter } from '../../lib/submitEnquiry';
 
 function SocialIcon({ id }) {
@@ -52,11 +53,7 @@ export default function Footer() {
 
   const handleLinkClick = (e, link) => {
     if (link.isExternal) return;
-    e.preventDefault();
-    const target = document.getElementById(link.scrollTo);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    goTo(e, link);
   };
 
   return (

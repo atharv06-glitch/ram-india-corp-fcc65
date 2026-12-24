@@ -74,6 +74,13 @@ When replacing the video, also regenerate `turtle-walk-first.webp` and `turtle-w
 
 ---
 
+## Careers
+
+- **Job openings:** add them to `src/data/openings.js`.
+- **CV submissions:** received by Netlify Forms. In the Netlify dashboard, enable form detection, redeploy, add an email notification for the `career-application` form, and send one test application. The form does not work in `npm run dev` or on non-Netlify hosting.
+
+---
+
 ## 6. Placeholders to Replace & Known Design Notes
 
 ### Missing MahaRERA Numbers & QR Codes
