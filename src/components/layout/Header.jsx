@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Phone, ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
+import { Phone, Menu, X, ArrowRight } from 'lucide-react';
 import Container from './Container';
+import NavDropdown from './NavDropdown';
 import { headerNav } from '../../data/nav';
 import { site } from '../../data/site';
 import { goTo } from '../../lib/goTo';
@@ -61,19 +62,20 @@ export default function Header({ onOpenEnquiry }) {
           </a>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">
-            {headerNav.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item)}
-                className="inline-flex items-center gap-1 text-[13px] font-light tracking-[0.02em] text-white/85 transition-colors hover:text-white"
-              >
-                <span>{item.label}</span>
-                {item.hasDropdown && (
-                  <ChevronDown className="h-3 w-3 opacity-60" aria-hidden="true" />
-                )}
-              </a>
-            ))}
+            {headerNav.map((item) =>
+              item.children ? (
+                <NavDropdown key={item.label} item={item} onNavigate={(e) => handleNavClick(e, item)} />
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item)}
+                  className="text-[13px] font-light tracking-[0.02em] text-white/85 transition-colors hover:text-white"
+                >
+                  {item.label}
+                </a>
+              )
+            )}
           </nav>
 
           <div className="hidden items-center gap-5 xl:flex">
@@ -109,19 +111,36 @@ export default function Header({ onOpenEnquiry }) {
       </Container>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-navy-hero xl:hidden">
+        <div className="max-h-[calc(100svh-74px)] overflow-y-auto border-t border-white/10 bg-navy-hero xl:hidden">
           <Container className="py-5">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
               {headerNav.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item)}
-                  className="flex items-center justify-between border-b border-white/10 py-2.5 text-sm font-light text-white/90"
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight className="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
-                </a>
+                <div key={item.label} className="border-b border-white/10">
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item)}
+                    className="flex items-center justify-between py-2.5 text-sm font-light text-white/90"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
+                  </a>
+                  {item.children && (
+                    <div className="pb-2 pl-4">
+                      {item.children
+                        .flatMap((child) => [child, ...(child.children || [])])
+                        .map((child) => (
+                          <a
+                            key={child.label}
+                            href={child.href}
+                            onClick={() => setMobileOpen(false)}
+                            className="block py-2 text-[13px] font-light text-white/65"
+                          >
+                            {child.label}
+                          </a>
+                        ))}
+                    </div>
+                  )}
+                </div>
               ))}
               <div className="mt-3 flex flex-col gap-3">
                 <a

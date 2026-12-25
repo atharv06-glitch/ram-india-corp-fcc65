@@ -1,6 +1,31 @@
 export const headerNav = [
-  { label: 'About', href: '/about', scrollTo: 'overview', hasDropdown: true },
-  { label: 'Projects', href: '/projects', scrollTo: 'projects', hasDropdown: true },
+  {
+    label: 'About',
+    href: '/about',
+    scrollTo: 'overview',
+    children: [
+      { label: 'Company Overview', href: '/about#overview' },
+      { label: 'Core Values', href: '/about#values' },
+      { label: 'Leadership', href: '/about#leadership' },
+      { label: 'Awards', href: '/about#awards' },
+    ],
+  },
+  {
+    label: 'Projects',
+    href: '/projects',
+    scrollTo: 'projects',
+    children: [
+      {
+        label: 'Ongoing',
+        href: '/projects',
+        children: [
+          { label: 'Palm Drive', href: '/projects/palm-drive' },
+          { label: 'Swastika', href: '/projects/swastika' },
+        ],
+      },
+      { label: 'Completed', href: '/projects#completed' },
+    ],
+  },
   { label: 'Philosophy', href: '/philosophy', scrollTo: 'philosophy' },
   { label: 'Legacy', href: '/about#legacy', scrollTo: 'legacy' },
   { label: 'NRI Corner', href: '/nri-corner', scrollTo: 'contact' },

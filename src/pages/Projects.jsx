@@ -11,7 +11,11 @@ export default function Projects() {
 
   // /projects#completed opens the Completed tab, including via same-page links.
   useEffect(() => {
-    const sync = () => setActive(window.location.hash === '#completed' ? 'Completed' : 'Ongoing');
+    const sync = () => {
+      const completed = window.location.hash === '#completed';
+      setActive(completed ? 'Completed' : 'Ongoing');
+      if (completed) document.getElementById('tab-completed').scrollIntoView();
+    };
     sync();
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
@@ -42,7 +46,7 @@ export default function Projects() {
                 aria-selected={active === tab}
                 aria-controls={`panel-${tab.toLowerCase()}`}
                 onClick={() => select(tab)}
-                className={`cursor-pointer border px-8 py-3 text-xs font-medium tracking-[0.18em] uppercase transition-colors ${
+                className={`scroll-mt-32 cursor-pointer border px-8 py-3 text-xs font-medium tracking-[0.18em] uppercase transition-colors ${
                   active === tab
                     ? 'border-brand-blue bg-brand-blue text-white'
                     : 'border-ink/15 text-ink hover:border-ink'
