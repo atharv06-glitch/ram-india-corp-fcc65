@@ -5,6 +5,7 @@ import NavDropdown from './NavDropdown';
 import { headerNav, externalProps } from '../../data/nav';
 import { site } from '../../data/site';
 import { goTo } from '../../lib/goTo';
+import { useActivePage } from '../../lib/useActivePage';
 
 export function RicLogo({ className = '', stacked = false }) {
   return (
@@ -31,6 +32,7 @@ export function RicLogo({ className = '', stacked = false }) {
 
 export default function Header({ onOpenEnquiry }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const active = useActivePage();
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -64,14 +66,19 @@ export default function Header({ onOpenEnquiry }) {
           <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">
             {headerNav.map((item) =>
               item.children ? (
-                <NavDropdown key={item.label} item={item} onNavigate={(e) => handleNavClick(e, item)} />
+                <NavDropdown key={item.label} item={item} active={active} onNavigate={(e) => handleNavClick(e, item)} />
               ) : (
                 <a
                   key={item.label}
                   href={item.href}
                   {...externalProps(item)}
                   onClick={(e) => handleNavClick(e, item)}
-                  className="text-[13px] font-light tracking-[0.02em] text-white/85 transition-colors hover:text-white"
+                  aria-current={active.section(item.href) ? 'page' : undefined}
+                  className={`relative text-[13px] tracking-[0.02em] transition-colors after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 hover:text-white ${
+                    active.section(item.href)
+                      ? 'font-medium text-white after:bg-light-blue'
+                      : 'font-light text-white/85'
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -121,7 +128,10 @@ export default function Header({ onOpenEnquiry }) {
                     href={item.href}
                     {...externalProps(item)}
                     onClick={(e) => handleNavClick(e, item)}
-                    className="flex items-center justify-between py-2.5 text-sm font-light text-white/90"
+                    aria-current={active.section(item.href) ? 'page' : undefined}
+                    className={`flex items-center justify-between py-2.5 text-sm ${
+                      active.section(item.href) ? 'font-medium text-light-blue' : 'font-light text-white/90'
+                    }`}
                   >
                     <span>{item.label}</span>
                     <ArrowRight className="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
@@ -136,7 +146,10 @@ export default function Header({ onOpenEnquiry }) {
                             href={child.href}
                             {...externalProps(child)}
                             onClick={() => setMobileOpen(false)}
-                            className="block py-2 text-[13px] font-light text-white/65"
+                            aria-current={active.page(child.href) ? 'page' : undefined}
+                            className={`block py-2 text-[13px] ${
+                              active.page(child.href) ? 'font-medium text-light-blue' : 'font-light text-white/65'
+                            }`}
                           >
                             {child.label}
                           </a>
