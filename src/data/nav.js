@@ -6,7 +6,7 @@ const BLOG = { label: 'Blog', href: '/blog' };
 
 export const headerNav = [
   {
-    label: 'About Us',
+    label: 'About',
     href: '/about',
     scrollTo: 'overview',
     children: [
@@ -29,13 +29,11 @@ export const headerNav = [
     ],
   },
   { label: 'Philosophy', href: '/philosophy', scrollTo: 'philosophy' },
-  { label: 'Careers', href: '/careers', scrollTo: 'openings' },
+  { label: 'Legacy', href: '/the-legacy', scrollTo: 'journey' },
   { label: 'NRI Corner', href: '/nri-corner', scrollTo: 'buying-guide' },
-  BLOG,
-  { label: 'Register With Us', href: '/contact-us', scrollTo: 'contact' },
+  { label: 'Careers', href: '/careers', scrollTo: 'openings' },
+  { label: 'Contact', href: '/contact-us', scrollTo: 'contact' },
 ];
-
-export const contactLink = { label: 'Contact us', href: '/contact-us', scrollTo: 'contact' };
 
 export const footerColumns = [
   {

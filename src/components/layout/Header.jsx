@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Phone, Menu, X, ArrowRight } from 'lucide-react';
 import Container from './Container';
 import NavDropdown from './NavDropdown';
-import { headerNav, contactLink, externalProps } from '../../data/nav';
+import { headerNav, externalProps } from '../../data/nav';
 import { site } from '../../data/site';
 import { goTo } from '../../lib/goTo';
 
@@ -79,13 +79,25 @@ export default function Header({ onOpenEnquiry }) {
             )}
           </nav>
 
-          <a
-            href={contactLink.href}
-            onClick={(e) => handleNavClick(e, contactLink)}
-            className="hidden rounded-full border border-white/60 px-5 py-2.5 text-[13px] font-light text-white transition-colors hover:bg-white hover:text-navy xl:inline-block"
-          >
-            {contactLink.label}
-          </a>
+          <div className="hidden items-center gap-5 xl:flex">
+            <a
+              href={site.phoneHref}
+              className="inline-flex items-center gap-2 text-[13px] font-light text-white/90 transition-colors hover:text-white"
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/20">
+                <Phone className="h-3 w-3" aria-hidden="true" />
+              </span>
+              <span>{site.phone}</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => onOpenEnquiry?.({ source: 'Header Enquire Now' })}
+              className="inline-flex cursor-pointer items-center gap-2.5 bg-white px-5 py-2.5 text-[13px] font-medium text-navy transition-colors hover:bg-light-blue"
+            >
+              <span>Enquire Now</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
 
           <button
             type="button"
@@ -103,7 +115,7 @@ export default function Header({ onOpenEnquiry }) {
         <div className="max-h-[calc(100svh-74px)] overflow-y-auto border-t border-white/10 bg-navy-hero xl:hidden">
           <Container className="py-5">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
-              {[...headerNav, contactLink].map((item) => (
+              {headerNav.map((item) => (
                 <div key={item.label} className="border-b border-white/10">
                   <a
                     href={item.href}
