@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Phone, Menu, X, ArrowRight } from 'lucide-react';
 import Container from './Container';
 import NavDropdown from './NavDropdown';
-import { headerNav } from '../../data/nav';
+import { headerNav, contactLink, externalProps } from '../../data/nav';
 import { site } from '../../data/site';
 import { goTo } from '../../lib/goTo';
 
@@ -42,7 +42,7 @@ export default function Header({ onOpenEnquiry }) {
 
   const handleNavClick = (e, item) => {
     setMobileOpen(false);
-    goTo(e, item);
+    if (!item.isExternal) goTo(e, item);
   };
 
   return (
@@ -69,6 +69,7 @@ export default function Header({ onOpenEnquiry }) {
                 <a
                   key={item.label}
                   href={item.href}
+                  {...externalProps(item)}
                   onClick={(e) => handleNavClick(e, item)}
                   className="text-[13px] font-light tracking-[0.02em] text-white/85 transition-colors hover:text-white"
                 >
@@ -78,25 +79,13 @@ export default function Header({ onOpenEnquiry }) {
             )}
           </nav>
 
-          <div className="hidden items-center gap-5 xl:flex">
-            <a
-              href={site.phoneHref}
-              className="inline-flex items-center gap-2 text-[13px] font-light text-white/90 transition-colors hover:text-white"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/20">
-                <Phone className="h-3 w-3" aria-hidden="true" />
-              </span>
-              <span>{site.phone}</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => onOpenEnquiry?.({ source: 'Header Enquire Now' })}
-              className="inline-flex cursor-pointer items-center gap-2.5 bg-white px-5 py-2.5 text-[13px] font-medium text-navy transition-colors hover:bg-light-blue"
-            >
-              <span>Enquire Now</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          </div>
+          <a
+            href={contactLink.href}
+            onClick={(e) => handleNavClick(e, contactLink)}
+            className="hidden rounded-full border border-white/60 px-5 py-2.5 text-[13px] font-light text-white transition-colors hover:bg-white hover:text-navy xl:inline-block"
+          >
+            {contactLink.label}
+          </a>
 
           <button
             type="button"
@@ -114,10 +103,11 @@ export default function Header({ onOpenEnquiry }) {
         <div className="max-h-[calc(100svh-74px)] overflow-y-auto border-t border-white/10 bg-navy-hero xl:hidden">
           <Container className="py-5">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
-              {headerNav.map((item) => (
+              {[...headerNav, contactLink].map((item) => (
                 <div key={item.label} className="border-b border-white/10">
                   <a
                     href={item.href}
+                    {...externalProps(item)}
                     onClick={(e) => handleNavClick(e, item)}
                     className="flex items-center justify-between py-2.5 text-sm font-light text-white/90"
                   >
@@ -132,6 +122,7 @@ export default function Header({ onOpenEnquiry }) {
                           <a
                             key={child.label}
                             href={child.href}
+                            {...externalProps(child)}
                             onClick={() => setMobileOpen(false)}
                             className="block py-2 text-[13px] font-light text-white/65"
                           >

@@ -4,10 +4,8 @@ import Container from '../components/layout/Container';
 import Section from '../components/layout/Section';
 import SectionHeading from '../components/layout/SectionHeading';
 import WhyRicSection from '../sections/home/WhyRicSection';
-import JourneySection from '../sections/home/JourneySection';
-import StatsSection from '../sections/home/StatsSection';
 import LeadershipSection from '../sections/about/LeadershipSection';
-import { coreValues, awards } from '../data/about';
+import { coreValues } from '../data/about';
 
 const body = 'text-sm font-light leading-relaxed text-muted sm:text-[15px]';
 
@@ -91,30 +89,6 @@ export default function About() {
           <WhyRicSection />
 
           <LeadershipSection />
-
-          <div id="legacy">
-            <JourneySection showTimeline />
-          </div>
-
-          <StatsSection />
-
-          <Section id="awards" bg="white" className="py-20 sm:py-24">
-            <Container>
-              <SectionHeading eyebrow="AWARDS & RECOGNITION" title="RECOGNITION THAT REFLECTS" accentTitle="OUR JOURNEY." />
-              <p data-anim="up" className={`mt-5 ${body}`}>
-                Every recognition represents the dedication, effort and commitment behind our growth.
-              </p>
-              <ul className="mt-10 grid gap-6 sm:grid-cols-2">
-                {awards.map((award) => (
-                  <li data-anim="up" key={award.name} className="bg-ice p-8">
-                    <span className="text-4xl font-light text-brand-blue">{award.year}</span>
-                    <h3 className="mt-4 font-display text-lg font-bold uppercase">{award.name}</h3>
-                    <p className={`mt-2 ${body}`}>{award.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </Container>
-          </Section>
         </>
       )}
     </SiteLayout>

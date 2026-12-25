@@ -3,6 +3,16 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/completed-projects"
+  to = "/projects#completed"
+  status = 301
+
+[[redirects]]
+  from = "/swastika-2-3-bhk-flats-bibwewadi"
+  to = "/projects/swastika"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

@@ -7,6 +7,9 @@ const PAGES = [
   '/philosophy',
   '/nri-corner',
   '/careers',
+  '/the-legacy',
+  '/register-with-us',
+  '/contact-us',
 ];
 
 /**

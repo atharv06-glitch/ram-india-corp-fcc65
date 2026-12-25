@@ -5,6 +5,9 @@ import Philosophy from './pages/Philosophy';
 import NriCorner from './pages/NriCorner';
 import Careers from './pages/Careers';
 import ProjectDetail from './pages/ProjectDetail';
+import Legacy from './pages/Legacy';
+import Register from './pages/Register';
+import Contact from './pages/Contact';
 
 /**
  * Route table structured for growth:
@@ -22,6 +25,8 @@ export const routes = [
   { path: '/nri-corner', element: <NriCorner /> },
   { path: '/careers', element: <Careers /> },
   { path: '/blog', element: <Home /> },
-  { path: '/contact', element: <Home /> },
+  { path: '/contact-us', element: <Contact /> },
+  { path: '/the-legacy', element: <Legacy /> },
+  { path: '/register-with-us', element: <Register /> },
   { path: '*', element: <Home /> },
 ];

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Phone } from 'lucide-react';
 import Container from './Container';
 import { RicLogo } from './Header';
-import { footerColumns, legalLinks } from '../../data/nav';
+import { footerColumns, legalLinks, externalProps } from '../../data/nav';
 import { site } from '../../data/site';
 import { goTo } from '../../lib/goTo';
 import { submitNewsletter } from '../../lib/submitEnquiry';
@@ -135,6 +135,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
+                      {...externalProps(link)}
                       onClick={(e) => handleLinkClick(e, link)}
                       className="text-xs font-light text-white/70 transition-colors hover:text-white"
                     >
