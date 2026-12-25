@@ -2,6 +2,7 @@ import Container from '../../components/layout/Container';
 import Section from '../../components/layout/Section';
 import SectionHeading from '../../components/layout/SectionHeading';
 import ReraBadge from '../../components/ui/ReraBadge';
+import ProjectArt from '../../components/ui/ProjectArt';
 import { completedProjects } from '../../data/projects';
 
 export default function CompletedProjectsSection() {
@@ -24,12 +25,7 @@ export default function CompletedProjectsSection() {
           {completedProjects.map((project, i) => (
             <li key={project.id} className={i % 2 ? 'lg:translate-y-12' : ''}>
               <article data-anim="reveal" className="group relative aspect-[2/3] overflow-hidden bg-navy">
-                {project.isLogoBlock ? (
-                  // No photo yet: the project's name stands in for it.
-                  <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-brand-blue p-6 text-center">
-                    <span className="text-4xl font-light text-white">{project.logoText}</span>
-                  </div>
-                ) : (
+                {project.image ? (
                   <img
                     src={project.image}
                     width={project.width}
@@ -38,6 +34,16 @@ export default function CompletedProjectsSection() {
                     alt={project.alt}
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
+                ) : (
+                  <>
+                    <ProjectArt
+                      seed={project.id}
+                      className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute top-16 left-5 z-10 text-[9px] font-medium tracking-[0.18em] text-white/80 uppercase">
+                      Illustration
+                    </span>
+                  </>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" />
                 <span aria-hidden="true" className="absolute top-4 left-5 font-display text-4xl font-bold text-white/70">
