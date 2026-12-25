@@ -17,7 +17,7 @@ export const headerNav = [
     children: [
       {
         label: 'Ongoing',
-        href: '/projects',
+        href: '/projects#ongoing',
         children: [
           { label: 'Palm Drive', href: '/projects/palm-drive' },
           { label: 'Swastika', href: '/projects/swastika' },
