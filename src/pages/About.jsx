@@ -52,7 +52,7 @@ export default function About() {
                 </div>
               </div>
               <div className="space-y-10">
-                <div data-anim="up">
+                <div id="vision" data-anim="up">
                   <SectionHeading eyebrow="VISION" />
                   <p className="text-xl font-light leading-snug text-ink">
                     To become a benchmark for conscious real estate development by creating

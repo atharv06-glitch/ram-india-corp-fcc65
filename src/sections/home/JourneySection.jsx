@@ -14,7 +14,7 @@ export default function JourneySection({ showTimeline = false }) {
   // With the timeline, highlight the latest card reached on it; without, the
   // hovered card, falling back to the newest one.
   const activeCardIdx = showTimeline
-    ? Math.max(0, journeyCards.findLastIndex((c) => Number(c.year) <= Number(activeYear)))
+    ? Math.max(0, journeyCards.findLastIndex((c) => Number(c.year) <= (Number(activeYear) || Infinity)))
     : (hoveredCard ?? journeyCards.length - 1);
 
   return (
@@ -30,15 +30,20 @@ export default function JourneySection({ showTimeline = false }) {
             className="max-w-xl xl:max-w-3xl"
           />
           <p data-anim="up" className="max-w-sm text-sm font-light leading-relaxed text-white/75">
-            From an oil trading depot in 1990 to landmark residences across Pune — a journey built
-            on foresight, determination and customer confidence.
+            {showTimeline
+              ? 'A journey that began with a trading depot has evolved into a growing presence in Pune’s real estate landscape.'
+              : 'From an oil trading depot in 1990 to landmark residences across Pune — a journey built on foresight, determination and customer confidence.'}
           </p>
         </div>
 
         {/* Interactive Timeline 1990 - 2023 */}
         {showTimeline && (
-        <div className="mt-14 overflow-x-auto pb-4">
-          <div className="relative min-w-[780px]">
+        <>
+        <p className="mt-12 text-[11px] font-medium tracking-[0.22em] text-light-blue uppercase">
+          Explore our milestones
+        </p>
+        <div className="mt-6 overflow-x-auto pb-4">
+          <div className="relative min-w-[980px]">
             {/* Horizontal track line */}
             <div
               className="absolute top-[42px] right-0 left-0 h-[1px] bg-white/15"
@@ -50,7 +55,7 @@ export default function JourneySection({ showTimeline = false }) {
               aria-hidden="true"
             />
 
-            <div className="grid grid-cols-9 gap-2">
+            <div className="grid grid-cols-11 gap-2">
               {timelineMilestones.map((m, idx) => {
                 const isSelected = m.year === activeYear;
                 const isPast = idx < activeIdx;
@@ -107,6 +112,10 @@ export default function JourneySection({ showTimeline = false }) {
             </div>
           </div>
         </div>
+        <p aria-live="polite" className="mt-6 border-l-2 border-light-blue pl-5 text-xl font-light text-white sm:text-2xl">
+          {timelineMilestones[activeIdx].text}
+        </p>
+        </>
         )}
 
         {/* Three Stat Cards */}

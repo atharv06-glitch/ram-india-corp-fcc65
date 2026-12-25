@@ -16,6 +16,7 @@ export default function Philosophy() {
     >
       {() => (
         <>
+          <div id="our-philosophy">
           <PageHero eyebrow="OUR PHILOSOPHY" title="Building Mindfully">
             <p className="text-lg">Our Philosophy. Our Way of Building.</p>
             <p>
@@ -35,8 +36,9 @@ export default function Philosophy() {
               purpose that guides us forward.
             </p>
           </PageHero>
+          </div>
 
-          <Section bg="cream" className="py-20 sm:py-24">
+          <Section id="approach" bg="cream" className="py-20 sm:py-24">
             <Container>
               <SectionHeading eyebrow="OUR APPROACH" title="GUIDED BY THREE" accentTitle="COMMITMENTS." />
               <div className="mt-10 grid gap-6 lg:grid-cols-3">

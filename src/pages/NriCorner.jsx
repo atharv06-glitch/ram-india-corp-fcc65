@@ -31,6 +31,7 @@ export default function NriCorner() {
     >
       {(openEnquiry) => (
         <>
+          <div id="home-in-pune">
           <PageHero eyebrow="NRI CORNER" title="Your Home in Pune, Wherever You Are.">
             <p>Distance should not keep you away from the place you call home.</p>
             <p>
@@ -44,6 +45,7 @@ export default function NriCorner() {
               and purchase assistance, our team is here to support you at every step.
             </p>
           </PageHero>
+          </div>
 
           <Section bg="cream" className="py-20 sm:py-24">
             <Container>
@@ -140,7 +142,7 @@ export default function NriCorner() {
             </Container>
           </Section>
 
-          <Section bg="ice" className="py-20 sm:py-24">
+          <Section id="why-us" bg="ice" className="py-20 sm:py-24">
             <Container>
               <SectionHeading eyebrow="WHY RAM INDIA CORP" title="A TRUSTED NAME." accentTitle="A THOUGHTFUL APPROACH TO EVERY HOME." />
               <div data-anim="up" className={`mt-6 max-w-3xl space-y-4 ${body}`}>
@@ -153,6 +155,7 @@ export default function NriCorner() {
                   homebuyers’ needs guide us in making the process more convenient and reassuring.
                 </p>
               </div>
+              <h3 className={`mt-12 ${subhead}`}>Why Choose Ram India Corp?</h3>
               <Cards items={nri.reasons} className="lg:grid-cols-5" />
 
               <div className="mt-16">

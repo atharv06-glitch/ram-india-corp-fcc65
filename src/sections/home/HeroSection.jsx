@@ -13,7 +13,8 @@ export default function HeroSection({ onOpenEnquiry }) {
   return (
     <section className="relative w-full overflow-hidden bg-navy-hero text-white">
       {/* Full-width Hero R + hand-and-branch visual */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* The whole R stays visible: above the text on phones and tablets, fitted to the right on desktop. */}
+      <div className="pointer-events-none relative ml-auto aspect-[8/9] h-[clamp(260px,40svh,460px)] max-w-full lg:absolute lg:inset-0 lg:aspect-auto lg:h-auto lg:[container-type:size]">
         <img
           src="/images/hero-r-hand.webp"
           srcSet="/images/hero-r-hand-sm.webp 768w, /images/hero-r-hand.webp 1440w"
@@ -22,19 +23,12 @@ export default function HeroSection({ onOpenEnquiry }) {
           height={810}
           fetchPriority="high"
           alt="Ram India Corp giant R monogram framing a human hand clasping a leafy branch"
-          className="h-full w-full object-cover object-[78%_center] lg:object-right"
+          className="h-full w-full object-cover object-right [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,black_22%),linear-gradient(to_bottom,transparent,black_12%)] lg:absolute lg:right-0 lg:bottom-0 lg:aspect-video lg:h-auto lg:w-[min(100cqw,177.78cqh)]"
         />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-navy-hero via-navy-hero/80 to-navy-hero/20 lg:via-navy-hero/45 lg:to-transparent"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-navy-hero/90 via-transparent to-navy-hero/40 lg:hidden"
-          aria-hidden="true"
-        />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-navy-hero via-navy-hero/45 to-transparent lg:block" aria-hidden="true" />
       </div>
 
-      <Container className="relative z-10 pt-14 pb-8 sm:pt-20 lg:pt-28 lg:pb-12 xl:pt-[130px] xl:pb-[12px]">
+      <Container className="relative z-10 pt-6 pb-8 sm:pt-8 lg:pt-28 lg:pb-12 xl:pt-[130px] xl:pb-[12px]">
         <div className="hero-enter max-w-xl xl:max-w-3xl">
           <div className="mb-5 flex items-center gap-3 sm:mb-6">
             <span className="inline-block h-[1px] w-7 bg-light-blue/60" aria-hidden="true" />

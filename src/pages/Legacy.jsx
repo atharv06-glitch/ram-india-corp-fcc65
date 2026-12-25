@@ -5,6 +5,8 @@ import Section from '../components/layout/Section';
 import SectionHeading from '../components/layout/SectionHeading';
 import JourneySection from '../sections/home/JourneySection';
 import StatsSection from '../sections/home/StatsSection';
+import ChaptersSection from '../sections/legacy/ChaptersSection';
+import LandmarksSection from '../sections/legacy/LandmarksSection';
 import { awards } from '../data/about';
 
 const body = 'text-sm font-light leading-relaxed text-muted sm:text-[15px]';
@@ -26,8 +28,16 @@ export default function Legacy() {
             <p>Explore the moments that have contributed to our growth.</p>
           </PageHero>
 
+          <ChaptersSection />
           <JourneySection showTimeline />
+          <div className="bg-cream pt-20 text-ink sm:pt-24">
+            <Container>
+              <SectionHeading title="MORE THAN MILESTONES." accentTitle="A LEGACY OF PROGRESS." stacked />
+            </Container>
+          </div>
           <StatsSection />
+
+          <LandmarksSection />
 
           <Section id="awards" bg="white" className="py-20 sm:py-24">
             <Container>

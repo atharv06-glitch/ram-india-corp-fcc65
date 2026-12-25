@@ -1,13 +1,11 @@
 import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import Philosophy from './pages/Philosophy';
-import NriCorner from './pages/NriCorner';
-import Careers from './pages/Careers';
-import ProjectDetail from './pages/ProjectDetail';
-import Legacy from './pages/Legacy';
-import Blog from './pages/Blog';
-import Contact from './pages/Contact';
+
+// Every page but the home page is downloaded only when it is visited.
+const page = (load) => () => load().then((m) => ({ Component: m.default }));
+const project = (slug) => () =>
+  import('./pages/ProjectDetail').then(({ default: ProjectDetail }) => ({
+    element: <ProjectDetail slug={slug} />,
+  }));
 
 /**
  * Route table structured for growth:
@@ -16,16 +14,16 @@ import Contact from './pages/Contact';
  */
 export const routes = [
   { path: '/', element: <Home /> },
-  { path: '/about', element: <About /> },
-  { path: '/projects', element: <Projects /> },
-  { path: '/philosophy', element: <Philosophy /> },
-  { path: '/projects/palm-drive', element: <ProjectDetail slug="palm-drive" /> },
-  { path: '/projects/swastika', element: <ProjectDetail slug="swastika" /> },
+  { path: '/about', lazy: page(() => import('./pages/About')) },
+  { path: '/projects', lazy: page(() => import('./pages/Projects')) },
+  { path: '/philosophy', lazy: page(() => import('./pages/Philosophy')) },
+  { path: '/projects/palm-drive', lazy: project('palm-drive') },
+  { path: '/projects/swastika', lazy: project('swastika') },
   { path: '/projects/:slug', element: <Home /> },
-  { path: '/nri-corner', element: <NriCorner /> },
-  { path: '/careers', element: <Careers /> },
-  { path: '/blog', element: <Blog /> },
-  { path: '/contact-us', element: <Contact /> },
-  { path: '/the-legacy', element: <Legacy /> },
+  { path: '/nri-corner', lazy: page(() => import('./pages/NriCorner')) },
+  { path: '/careers', lazy: page(() => import('./pages/Careers')) },
+  { path: '/blog', lazy: page(() => import('./pages/Blog')) },
+  { path: '/contact-us', lazy: page(() => import('./pages/Contact')) },
+  { path: '/the-legacy', lazy: page(() => import('./pages/Legacy')) },
   { path: '*', element: <Home /> },
 ];

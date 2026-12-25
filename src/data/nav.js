@@ -10,8 +10,10 @@ export const headerNav = [
     href: '/about',
     scrollTo: 'overview',
     children: [
-      { label: 'Overview', href: '/about' },
-      { label: 'The Legacy', href: '/the-legacy' },
+      { label: 'Company Overview', href: '/about#overview' },
+      { label: 'Vision & Mission', href: '/about#vision' },
+      { label: 'Core Values', href: '/about#values' },
+      { label: 'Leadership', href: '/about#leadership' },
       CSR,
     ],
   },
@@ -28,10 +30,45 @@ export const headerNav = [
       { label: 'Completed', href: '/projects#completed' },
     ],
   },
-  { label: 'Philosophy', href: '/philosophy', scrollTo: 'philosophy' },
-  { label: 'Legacy', href: '/the-legacy', scrollTo: 'journey' },
-  { label: 'NRI Corner', href: '/nri-corner', scrollTo: 'buying-guide' },
-  { label: 'Careers', href: '/careers', scrollTo: 'openings' },
+  {
+    label: 'Philosophy',
+    href: '/philosophy',
+    scrollTo: 'philosophy',
+    children: [
+      { label: 'Our Philosophy', href: '/philosophy#our-philosophy' },
+      { label: 'Our Approach', href: '/philosophy#approach' },
+      { label: 'The Green Blueprint', href: '/philosophy#green-blueprint' },
+    ],
+  },
+  {
+    label: 'Legacy',
+    href: '/the-legacy',
+    scrollTo: 'journey',
+    children: [
+      { label: 'Our Journey', href: '/the-legacy#journey' },
+      { label: 'Awards & Recognition', href: '/the-legacy#awards' },
+    ],
+  },
+  {
+    label: 'NRI Corner',
+    href: '/nri-corner',
+    scrollTo: 'buying-guide',
+    children: [
+      { label: 'Your Home in Pune', href: '/nri-corner#home-in-pune' },
+      { label: 'Property Buying Guide', href: '/nri-corner#buying-guide' },
+      { label: 'Why Ram India Corp', href: '/nri-corner#why-us' },
+    ],
+  },
+  {
+    label: 'Careers',
+    href: '/careers',
+    scrollTo: 'openings',
+    children: [
+      { label: 'Life at Ram India Corp', href: '/careers#life' },
+      { label: 'Current Openings', href: '/careers#openings' },
+      { label: 'Submit Your CV', href: '/careers#submit-cv' },
+    ],
+  },
   { label: 'Contact', href: '/contact-us', scrollTo: 'contact' },
 ];
 

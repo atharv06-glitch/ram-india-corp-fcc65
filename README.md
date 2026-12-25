@@ -68,9 +68,9 @@ All website copy, navigation, projects, and team details live in `src/data/` (no
 
 ## 5. Turtle Mascot Video
 
-`<MascotPanel />` (`src/components/ui/MascotPanel.jsx`) plays `public/videos/turtle-walk.webm` (`.mp4` fallback) **once** when the Philosophy section is ~40% visible and holds the final frame. With `prefers-reduced-motion`, or if playback fails, it shows `public/images/turtle-walk-last.webp`.
+`<MascotPanel />` (`src/components/ui/MascotPanel.jsx`) plays `public/videos/mascot.webm` (`.mp4` fallback) **once** when the Philosophy section is ~40% visible and holds the final frame. With `prefers-reduced-motion`, or if playback fails, it shows `public/images/mascot-last.webp`.
 
-When replacing the video, also regenerate `turtle-walk-first.webp` and `turtle-walk-last.webp` from its first and last frames.
+When replacing the video, also regenerate `mascot-first.webp` and `mascot-last.webp` from its first and last frames.
 
 ---
 

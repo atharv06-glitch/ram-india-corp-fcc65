@@ -26,6 +26,7 @@ export default function Careers() {
     >
       {() => (
         <>
+          <div id="life">
           <PageHero eyebrow="LIFE AT RAM INDIA CORP" title="Building Together. Growing Together.">
             <p>
               At Ram India Corp, we believe that an organisation grows through the people who
@@ -39,6 +40,7 @@ export default function Careers() {
               meaningful.
             </p>
           </PageHero>
+          </div>
 
           <Section bg="cream" className="py-20 sm:py-24">
             <Container>
@@ -69,7 +71,14 @@ export default function Careers() {
                   of Ram India Corp.
                 </p>
               </div>
+              <a
+                href="#positions"
+                className="mt-6 inline-block bg-brand-blue px-6 py-3.5 text-xs font-medium tracking-[0.08em] text-white uppercase hover:bg-[#165896]"
+              >
+                Explore Opportunities
+              </a>
 
+              <div id="positions">
               {openings.length ? (
                 <ul className="mt-10 grid gap-4 lg:grid-cols-2">
                   {openings.map((job) => (
@@ -97,6 +106,7 @@ export default function Careers() {
                   There are no open positions listed at the moment.
                 </p>
               )}
+              </div>
               <p className={`mt-6 ${body}`}>
                 No suitable opening at the moment? Share your profile with us through the Submit
                 Your CV section. We would be happy to hear from you.
