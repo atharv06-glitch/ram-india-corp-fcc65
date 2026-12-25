@@ -8,7 +8,7 @@ const PAGES = [
   '/nri-corner',
   '/careers',
   '/the-legacy',
-  '/register-with-us',
+  '/blog',
   '/contact-us',
 ];
 

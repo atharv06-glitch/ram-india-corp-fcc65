@@ -107,9 +107,7 @@ export default function ProjectsSection({ onOpenEnquiry, showViewAll = true }) {
               </dl>
 
               <a
-                href="https://palmdrivehomes.com/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/projects/palm-drive"
                 className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-brand-blue hover:underline"
               >
                 View project

@@ -1,14 +1,8 @@
-// Menu structure and link targets follow ramindiacorp.com.
-const CSR = { label: 'CSR', href: 'https://mayacharity.com/', isExternal: true };
-const PALM_DRIVE = { label: 'Palm Drive', href: 'https://palmdrivehomes.com/', isExternal: true };
-const SWASTIKA_COMMERCIAL = {
-  label: 'Swastika Commercial',
-  href: 'https://swastikashowrooms.in/',
-  isExternal: true,
-};
+const CSR = { label: 'CSR', href: '/philosophy#green-blueprint' };
+const PALM_DRIVE = { label: 'Palm Drive', href: '/projects/palm-drive' };
 const SWASTIKA_RESIDENTIAL = { label: 'Swastika Residential', href: '/projects/swastika' };
-// Still served by the current WordPress site; move the posts across before the domain switches.
-const BLOG = { label: 'Blog', href: 'https://ramindiacorp.com/blog/', isExternal: true };
+const SWASTIKA_COMMERCIAL = { label: 'Swastika Commercial', href: '/projects/swastika' };
+const BLOG = { label: 'Blog', href: '/blog' };
 
 export const headerNav = [
   {
@@ -38,7 +32,7 @@ export const headerNav = [
   { label: 'Careers', href: '/careers', scrollTo: 'openings' },
   { label: 'NRI Corner', href: '/nri-corner', scrollTo: 'buying-guide' },
   BLOG,
-  { label: 'Register With Us', href: '/register-with-us', scrollTo: 'register' },
+  { label: 'Register With Us', href: '/contact-us', scrollTo: 'contact' },
 ];
 
 export const contactLink = { label: 'Contact us', href: '/contact-us', scrollTo: 'contact' };
@@ -51,15 +45,15 @@ export const footerColumns = [
       { label: 'The Legacy', href: '/the-legacy', scrollTo: 'journey' },
       { label: 'Leadership', href: '/about#leadership', scrollTo: 'leadership' },
       { label: 'Philosophy', href: '/philosophy', scrollTo: 'philosophy' },
-      CSR,
+      { ...CSR, scrollTo: 'green-blueprint' },
     ],
   },
   {
     heading: 'PROJECTS',
     links: [
-      PALM_DRIVE,
+      { ...PALM_DRIVE, scrollTo: 'ongoing' },
       { ...SWASTIKA_RESIDENTIAL, scrollTo: 'ongoing' },
-      SWASTIKA_COMMERCIAL,
+      { ...SWASTIKA_COMMERCIAL, scrollTo: 'ongoing' },
       { label: 'Green Hive Plus', href: '/projects#ongoing', scrollTo: 'ongoing' },
       { label: 'Completed Projects', href: '/projects#completed', scrollTo: 'completed' },
     ],
@@ -69,8 +63,8 @@ export const footerColumns = [
     links: [
       { label: 'NRI Corner', href: '/nri-corner', scrollTo: 'buying-guide' },
       { label: 'Careers', href: '/careers', scrollTo: 'openings' },
-      BLOG,
-      { label: 'Register With Us', href: '/register-with-us', scrollTo: 'register' },
+      { ...BLOG, scrollTo: 'blog' },
+      { label: 'Register With Us', href: '/contact-us', scrollTo: 'contact' },
       { label: 'Contact Us', href: '/contact-us', scrollTo: 'contact' },
     ],
   },

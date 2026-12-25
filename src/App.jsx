@@ -6,7 +6,7 @@ import NriCorner from './pages/NriCorner';
 import Careers from './pages/Careers';
 import ProjectDetail from './pages/ProjectDetail';
 import Legacy from './pages/Legacy';
-import Register from './pages/Register';
+import Blog from './pages/Blog';
 import Contact from './pages/Contact';
 
 /**
@@ -24,9 +24,8 @@ export const routes = [
   { path: '/projects/:slug', element: <Home /> },
   { path: '/nri-corner', element: <NriCorner /> },
   { path: '/careers', element: <Careers /> },
-  { path: '/blog', element: <Home /> },
+  { path: '/blog', element: <Blog /> },
   { path: '/contact-us', element: <Contact /> },
   { path: '/the-legacy', element: <Legacy /> },
-  { path: '/register-with-us', element: <Register /> },
   { path: '*', element: <Home /> },
 ];
